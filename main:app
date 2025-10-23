@@ -1,0 +1,22 @@
+from fastapi import FastAPI
+from routes import router as routes_router
+
+app = FastAPI(title="AI IR Demo")
+
+app.include_router(routes_router, prefix="/api")
+
+# utils.py
+class UtilityClass:
+    @staticmethod
+    def utility_function():
+        return "Utility function called"
+
+# routes.py
+from fastapi import APIRouter
+from utils import UtilityClass
+
+router = APIRouter()
+
+@router.get("/utility", response_description="Get utility response")
+async def utility():
+    return {"message": UtilityClass.utility_function()}
